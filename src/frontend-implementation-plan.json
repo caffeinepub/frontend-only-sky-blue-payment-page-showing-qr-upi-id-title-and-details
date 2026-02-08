@@ -1,0 +1,104 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Frontend-only sky-blue payment page (static QR + UPI details)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create a single static frontend payment page that shows only QR image, title, UPI ID line, and a details block driven by a small constants object.",
+      "acceptanceCriteria": [
+        "The page renders a QR image, a title, a UPI ID line, and a details block; no other content sections are shown.",
+        "No backend canister methods are called; the page works as a purely static frontend view.",
+        "The displayed UPI ID, title, and details are provided via a small frontend config/constants object so they can be changed without altering layout code."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/constants/paymentConfig.ts",
+          "operation": "create",
+          "description": "Create a small constants/config object exporting default title, UPI ID, and details text for the payment page (layout reads from here)."
+        },
+        {
+          "path": "frontend/src/pages/PaymentPage.tsx",
+          "operation": "create",
+          "description": "Implement the single-column, centered PaymentPage UI that renders only: the QR image, title text, UPI ID line, and details block. Use Tailwind for clean minimal spacing and ensure English-only UI text."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the app to render the PaymentPage as the single view (no additional sections/pages). Ensure no backend calls are introduced from this wiring."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Confirm the app bootstraps without requiring any payment/back-end initialization for this view; keep rendering <App /> only and avoid adding any backend calls in startup."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Add the uploaded image.png as a static frontend asset and render it crisply as the QR image while preserving aspect ratio.",
+      "acceptanceCriteria": [
+        "The QR code image shown on the page is the uploaded image.png (served as a static asset, not fetched from the backend).",
+        "The image remains crisp and is not stretched (preserve aspect ratio)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/image.png",
+          "operation": "create",
+          "description": "Add the uploaded QR code file as a static asset at this path (copy the provided image.png into this location) so it can be referenced directly by the UI."
+        },
+        {
+          "path": "frontend/src/pages/PaymentPage.tsx",
+          "operation": "modify",
+          "description": "Reference the static QR asset at frontend/public/assets/image.png and render it with preserved aspect ratio (no stretching) and a layout that keeps it crisp."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Apply a consistent sky-blue theme across the payment page (background, surfaces, typography) with clean minimal layout.",
+      "acceptanceCriteria": [
+        "The overall page clearly uses a sky-blue theme (background and/or primary surfaces) with readable contrast for all text.",
+        "Typography and spacing look consistent and intentional (single-column, centered payment block)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to support a sky-blue themed background/base and consistent typography defaults used by the payment page (keep changes minimal and consistent with existing Tailwind setup)."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend/adjust Tailwind theme tokens as needed to support a consistent sky-blue palette and readable contrast for the payment page surfaces and text."
+        },
+        {
+          "path": "frontend/src/pages/PaymentPage.tsx",
+          "operation": "modify",
+          "description": "Apply the sky-blue theme styling at the page/container level (background, card/container surface, typography) while keeping the UI minimal and centered. If using any shadcn-ui primitives (e.g., Card), only compose them (do not edit frontend/src/components/ui). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Set default display values (UPI ID and title) from the QR image text and keep all UI text in English.",
+      "acceptanceCriteria": [
+        "Default UPI ID displayed on the page is \"paytm.s1x87m2@pty\".",
+        "Default title displayed on the page is \"1 Month - ₹99/- only\".",
+        "All additional UI text (labels like \"UPI ID\" / details text) is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/constants/paymentConfig.ts",
+          "operation": "modify",
+          "description": "Set defaults in the config/constants to UPI ID \"paytm.s1x87m2@pty\" and title \"1 Month - ₹99/- only\", and provide an English-only details string used by the page."
+        },
+        {
+          "path": "frontend/src/pages/PaymentPage.tsx",
+          "operation": "modify",
+          "description": "Bind the UI to the constants so the default title and UPI ID render exactly as specified, and ensure any labels/details text are English-only."
+        }
+      ]
+    }
+  ]
+}

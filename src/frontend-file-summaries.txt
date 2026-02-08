@@ -1,0 +1,8 @@
+{
+  "frontend/src/constants/paymentConfig.ts": "Configuration object containing the payment page display values (title, UPI ID, and details text) that can be easily modified without changing layout code.",
+  "frontend/src/pages/PaymentPage.tsx": "Main payment page component displaying a centered card with QR code, UPI ID with copy functionality, payment details, and a beautiful sky-blue themed design with gradient backgrounds and smooth interactions.",
+  "frontend/src/App.tsx": "Root application component that renders the PaymentPage as the single view without routing or backend dependencies.",
+  "frontend/src/index.css": "Global styles with OKLCH color system customized for sky-blue theme (hue 220) across all design tokens for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the default theme with sky-blue color palette and custom design tokens.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder file as no backend queries are required for this static frontend-only payment page."
+}

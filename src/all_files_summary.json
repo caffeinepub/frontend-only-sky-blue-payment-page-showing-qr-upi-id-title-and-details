@@ -1,0 +1,17 @@
+{
+  "backend/main.mo": "Empty Motoko actor with no backend logic.",
+  "feature_evidence.json": "Feature evidence report mapping implemented features to related source files and components.",
+  "frontend-file-summaries.txt": "List of prewritten summaries describing the purpose of various frontend files.",
+  "frontend/index.css": "Tailwind base stylesheet defining numerous OKLCH color tokens and dark‑mode variants.",
+  "frontend/index.html": "Static HTML entry point mounting the React app and loading main.tsx.",
+  "frontend/src/App.tsx": "Renders the PaymentPage component as the sole application view.",
+  "frontend/src/constants/paymentConfig.ts": "Exports static payment configuration values including title, UPI ID, and details text.",
+  "frontend/src/hooks/useActor.ts": "React hook that creates and manages an authenticated or anonymous backend actor using Internet Identity.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Implements Internet Identity auth handling, providing identity state, login, and logout through a React context.",
+  "frontend/src/hooks/useQueries.ts": "Empty placeholder file exporting nothing.",
+  "frontend/src/index.css": "Tailwind base layer customizing a sky‑blue color theme with OKLCH variables for light and dark modes.",
+  "frontend/src/main.tsx": "Bootstraps the React app with React Query and InternetIdentityProvider, then renders App.",
+  "frontend/src/pages/PaymentPage.tsx": "Sky‑blue themed payment page showing QR image, UPI ID with copy feature, title, and payment details.",
+  "frontend/tailwind.config.js": "Tailwind configuration enabling dark mode, custom colors, animations, and plugins like typography, container queries, and animate.",
+  "project_state.json": "Project state metadata describing a static frontend-only payment page with sky-blue theme, QR display, and feature definitions."
+}

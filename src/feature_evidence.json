@@ -1,0 +1,83 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-frontend-payment-page-no-backend-dependencies-that-displays-only-1-the-uploaded-qr-code-image-2-a-upi-id-text-line-3-a-title-and-4-a-short-details-description-block",
+      "featureTitle": "Create a single frontend payment page (no backend dependencies) that displays only: (1) the uploaded QR code image, (2) a UPI ID text line, (3) a title, and (4) a short details/description block.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/constants/paymentConfig.ts",
+        "frontend/src/main.tsx",
+        "frontend/src/pages/PaymentPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-use-the-uploaded-file-image-png-as-the-qr-image-asset-on-the-payment-page-by-adding-it-as-a-static-frontend-asset-and-referencing-it-directly-from-the-ui",
+      "featureTitle": "Use the uploaded file (image.png) as the QR image asset on the payment page by adding it as a static frontend asset and referencing it directly from the UI.",
+      "files": [
+        "frontend/src/pages/PaymentPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-consistent-sky-blue-visual-theme-across-the-full-payment-page-ui-background-card-container-typography-and-any-ui-chrome-keeping-the-layout-clean-and-minimal",
+      "featureTitle": "Apply a consistent sky-blue visual theme across the full payment page UI (background, card/container, typography, and any UI chrome), keeping the layout clean and minimal.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/src/pages/PaymentPage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-populate-the-initial-display-values-from-the-uploaded-qr-image-content-where-readable-set-the-default-upi-id-to-paytm-s1x87m2-pty-and-default-title-to-1-month-99-only-english-only-ui-text-elsewhere",
+      "featureTitle": "Populate the initial display values from the uploaded QR image content where readable: set the default UPI ID to \"paytm.s1x87m2@pty\" and default title to \"1 Month - ₹99/- only\" (English-only UI text elsewhere).",
+      "files": [
+        "frontend/src/constants/paymentConfig.ts",
+        "frontend/src/pages/PaymentPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

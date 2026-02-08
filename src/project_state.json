@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Static frontend-only payment page with a sky-blue UI that displays a QR code, UPI ID, title, and details (no backend).",
+  "architectural_notes": [
+    "Frontend-only static page (no backend).",
+    "Payment page content limited to QR code, UPI ID, title, and details.",
+    "Sky-blue UI theme across the page."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-frontend-payment-page-no-backend-dependencies-that-displays-only-1-the-uploaded-qr-code-image-2-a-upi-id-text-line-3-a-title-and-4-a-short-details-description-block",
+      "title": "Create a single frontend payment page (no backend dependencies) that displays only: (1) the uploaded QR code image, (2) a UPI ID text line, (3) a title, and (4) a short details/description block.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-use-the-uploaded-file-image-png-as-the-qr-image-asset-on-the-payment-page-by-adding-it-as-a-static-frontend-asset-and-referencing-it-directly-from-the-ui",
+      "title": "Use the uploaded file (image.png) as the QR image asset on the payment page by adding it as a static frontend asset and referencing it directly from the UI.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-consistent-sky-blue-visual-theme-across-the-full-payment-page-ui-background-card-container-typography-and-any-ui-chrome-keeping-the-layout-clean-and-minimal",
+      "title": "Apply a consistent sky-blue visual theme across the full payment page UI (background, card/container, typography, and any UI chrome), keeping the layout clean and minimal.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-populate-the-initial-display-values-from-the-uploaded-qr-image-content-where-readable-set-the-default-upi-id-to-paytm-s1x87m2-pty-and-default-title-to-1-month-99-only-english-only-ui-text-elsewhere",
+      "title": "Populate the initial display values from the uploaded QR image content where readable: set the default UPI ID to \"paytm.s1x87m2@pty\" and default title to \"1 Month - ₹99/- only\" (English-only UI text elsewhere).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a frontend-only payment page (no backend) with a sky-blue UI that displays only: QR code, UPI ID, title, and details.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Frontend-only sky-blue payment page showing QR, UPI ID, title, and details",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

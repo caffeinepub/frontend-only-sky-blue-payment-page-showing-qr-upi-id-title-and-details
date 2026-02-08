@@ -1,0 +1,97 @@
+{
+  "kind": "build_request",
+  "title": "Frontend-only sky-blue payment page showing QR, UPI ID, title, and details",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single frontend payment page (no backend dependencies) that displays only: (1) the uploaded QR code image, (2) a UPI ID text line, (3) a title, and (4) a short details/description block.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-2",
+          "msg-4",
+          "msg-6"
+        ],
+        "quotes": [
+          "MAKE A PAYMENT PAGE WITH NO BACKEND",
+          "MAKE SKY BLUE UI",
+          "ONLY DISPLAY QR , UPI ID AND TITTEL AND DETAILS",
+          "BUILD NOW"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The page renders a QR image, a title, a UPI ID line, and a details block; no other content sections are shown.",
+        "No backend canister methods are called; the page works as a purely static frontend view.",
+        "The displayed UPI ID, title, and details are provided via a small frontend config/constants object so they can be changed without altering layout code."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Use the uploaded file (image.png) as the QR image asset on the payment page by adding it as a static frontend asset and referencing it directly from the UI.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "BUILD NOW"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The QR code image shown on the page is the uploaded image.png (served as a static asset, not fetched from the backend).",
+        "The image remains crisp and is not stretched (preserve aspect ratio)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Apply a consistent sky-blue visual theme across the full payment page UI (background, card/container, typography, and any UI chrome), keeping the layout clean and minimal.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "MAKE SKY BLUE UI"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The overall page clearly uses a sky-blue theme (background and/or primary surfaces) with readable contrast for all text.",
+        "Typography and spacing look consistent and intentional (single-column, centered payment block)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Populate the initial display values from the uploaded QR image content where readable: set the default UPI ID to \"paytm.s1x87m2@pty\" and default title to \"1 Month - ₹99/- only\" (English-only UI text elsewhere).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "ONLY DISPLAY QR , UPI ID AND TITTEL AND DETAILS"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Default UPI ID displayed on the page is \"paytm.s1x87m2@pty\".",
+        "Default title displayed on the page is \"1 Month - ₹99/- only\".",
+        "All additional UI text (labels like \"UPI ID\" / details text) is in English."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not add or require any backend canister logic for this feature (frontend-only payment page).",
+    "Do not edit files under frontend/src/components/ui or any other frontend immutablePaths; only compose and use them.",
+    "Do not introduce third-party authentication or external payment APIs; this page is display-only."
+  ],
+  "nonGoals": [
+    "Implementing real payment processing, payment confirmation, or transaction status checking.",
+    "Generating a UPI deep link / \"Pay Now\" button flow.",
+    "Storing payment records or analytics in the backend."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
